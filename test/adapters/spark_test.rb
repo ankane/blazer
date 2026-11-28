@@ -13,6 +13,16 @@ class SparkTest < ActionDispatch::IntegrationTest
     assert_result [{"hello" => "world"}], "SELECT 'world' AS hello"
   end
 
+  def test_empty_result_columns
+    run_query "SELECT 1 AS hello WHERE false", data_source: data_source, format: "csv"
+    assert_equal [["hello"]], CSV.parse(response.body)
+  end
+
+  def test_duplicate_column_names
+    run_query "SELECT 1 AS value, 2 AS value", data_source: data_source, format: "csv"
+    assert_equal [["value", "value"], ["1", "2"]], CSV.parse(response.body)
+  end
+
   def test_audit
     assert_audit "SELECT 'world' AS hello", "SELECT {var} AS hello", var: "world"
   end

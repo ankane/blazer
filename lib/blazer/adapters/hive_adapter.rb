@@ -43,8 +43,8 @@ module Blazer
           Hexspace::Client.new(
             host: uri.host,
             port: uri.port,
-            username: uri.user,
-            password: uri.password,
+            username: uri.user && URI::DEFAULT_PARSER.unescape(uri.user),
+            password: uri.password && URI::DEFAULT_PARSER.unescape(uri.password),
             database: uri.path.delete_prefix("/"),
             mode: uri.scheme.to_sym
           )

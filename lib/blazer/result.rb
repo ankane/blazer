@@ -63,7 +63,7 @@ module Blazer
     def column_types
       @column_types ||= begin
         columns.each_with_index.map do |k, i|
-          v = (rows.find { |r| r[i] } || {})[i]
+          v = rows.find { |r| !r[i].nil? }&.fetch(i)
           if smart_values[k]
             "string"
           elsif v.is_a?(Numeric)

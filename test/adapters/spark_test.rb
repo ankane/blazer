@@ -13,6 +13,12 @@ class SparkTest < ActionDispatch::IntegrationTest
     assert_result [{"hello" => "world"}], "SELECT 'world' AS hello"
   end
 
+  def test_false_result_column_type
+    result = ds.run_statement("SELECT false AS flag, CAST(NULL AS BOOLEAN) AS missing")
+    assert_equal [[false, nil]], result.rows
+    assert_equal ["string", nil], result.column_types
+  end
+
   def test_audit
     assert_audit "SELECT 'world' AS hello", "SELECT {var} AS hello", var: "world"
   end

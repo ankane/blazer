@@ -7,9 +7,17 @@ module Blazer
         error = nil
 
         begin
-          result = client.execute("#{statement} /*#{comment}*/")
-          columns = result.any? ? result.first.keys : []
-          rows = result.map(&:values)
+          sql = "#{statement} /*#{comment}*/"
+          if defined?(Hexspace::Result)
+            result = client.execute(sql, result_object: true)
+            columns = result.columns
+            rows = result.rows
+          else
+            # Hexspace < 0.2.1
+            result = client.execute(sql)
+            columns = result.any? ? result.first.keys : []
+            rows = result.map(&:values)
+          end
         rescue => e
           error = e.message
         end

@@ -83,7 +83,7 @@ module Blazer
 
     def chart_type
       @chart_type ||= begin
-        if column_types.compact.size >= 2 && column_types.compact == ["time"] + (column_types.compact.size - 1).times.map { "numeric" }
+        if column_types.first == "time" && column_types.drop(1).compact.uniq == ["numeric"]
           "line"
         elsif column_types == ["time", "string", "numeric"]
           "line2"

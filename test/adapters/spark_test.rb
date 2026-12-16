@@ -13,6 +13,17 @@ class SparkTest < ActionDispatch::IntegrationTest
     assert_result [{"hello" => "world"}], "SELECT 'world' AS hello"
   end
 
+  def test_line_chart_requires_time_in_first_column
+    result = ds.run_statement("SELECT CAST(NULL AS STRING) AS label, current_date() AS ts, 1 AS value")
+    assert_nil result.error
+    assert_equal [nil, "time", "numeric"], result.column_types
+    assert_nil result.chart_type
+
+    result = ds.run_statement("SELECT current_date() AS ts, CAST(NULL AS INT) AS missing, 1 AS value")
+    assert_nil result.error
+    assert_equal "line", result.chart_type
+  end
+
   def test_audit
     assert_audit "SELECT 'world' AS hello", "SELECT {var} AS hello", var: "world"
   end

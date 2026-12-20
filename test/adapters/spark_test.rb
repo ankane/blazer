@@ -48,4 +48,16 @@ class SparkTest < ActionDispatch::IntegrationTest
   def test_backslash
     assert_result [{"hello" => "\\"}], "SELECT {var} AS hello", var: "\\"
   end
+
+  def test_no_rows
+    result = ds.run_statement("SELECT 1 AS hello WHERE false")
+    assert_equal ["hello"], result.columns
+    assert_equal [], result.rows
+  end
+
+  def test_duplicate_columns
+    result = ds.run_statement("SELECT 1 AS hello, 2 AS hello")
+    assert_equal ["hello", "hello"], result.columns
+    assert_equal [[1, 2]], result.rows
+  end
 end

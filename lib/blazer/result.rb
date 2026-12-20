@@ -83,13 +83,13 @@ module Blazer
 
     def chart_type
       @chart_type ||= begin
-        if column_types.compact.size >= 2 && column_types.compact == ["time"] + (column_types.compact.size - 1).times.map { "numeric" }
+        if column_types.first == "time" && column_types[1..].uniq.compact == ["numeric"]
           "line"
         elsif column_types == ["time", "string", "numeric"]
           "line2"
         elsif column_types == ["string", "numeric"] && @columns.last == "pie"
           "pie"
-        elsif column_types.compact.size >= 2 && column_types == ["string"] + (column_types.compact.size - 1).times.map { "numeric" }
+        elsif column_types.first == "string" && column_types[1..].uniq.compact == ["numeric"]
           "bar"
         elsif column_types == ["string", "string", "numeric"]
           "bar2"

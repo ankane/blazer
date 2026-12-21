@@ -79,4 +79,8 @@ class SqliteTest < ActionDispatch::IntegrationTest
   def test_multiple_variables
     assert_result [{"c1" => "one", "c2" => "two", "c3" => "one"}], "SELECT {var} AS c1, {var2} AS c2, {var} AS c3", var: "one", var2: "two"
   end
+
+  def test_duplicate_columns
+    assert_columns ["hello", "hello"], "SELECT 1 AS hello, 2 AS hello"
+  end
 end

@@ -118,4 +118,8 @@ class PostgresqlTest < ActionDispatch::IntegrationTest
   def test_jsonb_output
     assert_result [{"jsonb" => '{"hello": "world"}'}], %!SELECT '{"hello": "world"}'::jsonb!
   end
+
+  def test_duplicate_columns
+    assert_columns ["hello", "hello"], "SELECT 1 AS hello, 2 AS hello"
+  end
 end

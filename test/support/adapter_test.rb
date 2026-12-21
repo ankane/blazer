@@ -50,6 +50,10 @@ module AdapterTest
     assert_error "Variable cannot be used in this position", statement, **variables
   end
 
+  def assert_columns(expected, statement)
+    assert_equal expected, ds.run_statement(statement).columns
+  end
+
   def run_statement(statement, format: "csv", **variables)
     run_query statement, data_source: data_source, format: format, variables: variables
     CSV.parse(response.body, headers: true).map(&:to_h) if format == "csv"

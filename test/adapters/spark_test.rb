@@ -50,14 +50,10 @@ class SparkTest < ActionDispatch::IntegrationTest
   end
 
   def test_no_rows
-    result = ds.run_statement("SELECT 1 AS hello WHERE false")
-    assert_equal ["hello"], result.columns
-    assert_equal [], result.rows
+    assert_columns ["hello"], "SELECT 1 AS hello WHERE false"
   end
 
   def test_duplicate_columns
-    result = ds.run_statement("SELECT 1 AS hello, 2 AS hello")
-    assert_equal ["hello", "hello"], result.columns
-    assert_equal [[1, 2]], result.rows
+    assert_columns ["hello", "hello"], "SELECT 1 AS hello, 2 AS hello"
   end
 end

@@ -13,6 +13,15 @@ class SparkTest < ActionDispatch::IntegrationTest
     assert_result [{"hello" => "world"}], "SELECT 'world' AS hello"
   end
 
+  def test_url_credentials
+    source = Blazer::DataSource.new("spark", {"adapter" => "spark", "url" => "sasl://reader%40team:p%40ss+%2525@localhost/default"})
+    stub_method(Hexspace::Client, :new, ->(**options) { options }) do
+      options = Blazer::Adapters::SparkAdapter.new(source).send(:client)
+      assert_equal "reader@team", options[:username]
+      assert_equal "p@ss+%25", options[:password]
+    end
+  end
+
   def test_audit
     assert_audit "SELECT 'world' AS hello", "SELECT {var} AS hello", var: "world"
   end

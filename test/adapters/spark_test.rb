@@ -17,6 +17,12 @@ class SparkTest < ActionDispatch::IntegrationTest
     assert_audit "SELECT 'world' AS hello", "SELECT {var} AS hello", var: "world"
   end
 
+  def test_sparse_column_chart
+    run_statement "SELECT * FROM VALUES ('A', 'X', 1), ('B', 'Y', 2), ('B', 'X', 3) AS t(label, series, amount) ORDER BY label, series", format: "html"
+    assert_includes response.body, '"name":"X","data":[["A",1],["B",3]]'
+    assert_includes response.body, '"name":"Y","data":[["A",0],["B",2]]'
+  end
+
   def test_string
     assert_result [{"hello" => "world"}], "SELECT {var} AS hello", var: "world"
   end

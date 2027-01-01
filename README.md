@@ -948,7 +948,16 @@ data_sources:
 
 ### SQL Server
 
-Add [tiny_tds](https://github.com/rails-sqlserver/tiny_tds) and [activerecord-sqlserver-adapter](https://github.com/rails-sqlserver/activerecord-sqlserver-adapter) to your Gemfile and set:
+Add [pure_tds](https://github.com/seamusabshere/pure_tds) (pure Ruby, no FreeTDS configuration) and [activerecord-sqlserver-adapter](https://github.com/rails-sqlserver/activerecord-sqlserver-adapter) to your Gemfile:
+
+```ruby
+gem "pure_tds", require: "pure_tds/tiny_tds"
+gem "activerecord-sqlserver-adapter"
+```
+
+Or use [tiny_tds](https://github.com/rails-sqlserver/tiny_tds) (`gem "tiny_tds"`) instead of `pure_tds` (for example, if you need Kerberos/GSSAPI integrated authentication; note that released `activerecord-sqlserver-adapter` gems currently still declare `tiny_tds` as a gemspec dependency, which installs precompiled on Linux/Windows and builds against FreeTDS on macOS until made optional upstream).
+
+And set:
 
 ```yml
 data_sources:

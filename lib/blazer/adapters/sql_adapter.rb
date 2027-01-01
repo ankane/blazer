@@ -281,7 +281,7 @@ module Blazer
       end
 
       def sqlserver?
-        ["SQLServer", "tinytds", "mssql"].include?(adapter_name)
+        ["SQLServer", "tinytds", "pure_tds", "mssql"].include?(adapter_name)
       end
 
       def snowflake?
